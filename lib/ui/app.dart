@@ -37,7 +37,10 @@ class CalculatorAppState extends State<CalculatorApp> with WidgetsBindingObserve
   final Map<PhysicalKeyboardKey, Key> _keyboard = {};
   Timer? _repeat, _blink, _off, _save;
   bool _cursorOn = true;
-  DateTime _lastPress = DateTime.now();
+  bool _away = false;
+
+  /// Grows whenever all keys are let go at once; older touches then no longer count.
+  int _released = 0;
 
   double _zoom = 1;
   Offset _pan = Offset.zero;
@@ -102,19 +105,29 @@ class CalculatorAppState extends State<CalculatorApp> with WidgetsBindingObserve
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      // Timers stand still while Android has the process suspended.
-      if (DateTime.now().difference(_lastPress) >= kAutoOff) _autoOff();
-    } else {
-      _saveNow();
-      _releaseAll();
+      if (!_away) return;
+      _away = false;
+      // Opening the app is switching the calculator on.
+      if (!device.on) {
+        device.powerOn();
+        _changed();
+      }
+      _armAutoOff();
+      return;
     }
+    if (state != AppLifecycleState.inactive) {
+      // Only time spent in front of the calculator counts as idle.
+      _away = true;
+      _off?.cancel();
+    }
+    _saveNow();
+    _releaseAll();
   }
 
   // --- the key-event path ---
 
   /// Every press arrives here, whatever produced it.
   void press(Key k) {
-    _lastPress = DateTime.now();
     _armAutoOff();
     device.press(k);
   }
@@ -140,6 +153,7 @@ class CalculatorAppState extends State<CalculatorApp> with WidgetsBindingObserve
   void _releaseAll() {
     _repeat?.cancel();
     _keyboard.clear();
+    _released++;
     if (_held.isNotEmpty) setState(_held.clear);
   }
 
@@ -319,6 +333,7 @@ class _KeyCap extends StatefulWidget {
 
 class _KeyCapState extends State<_KeyCap> {
   int? _pointer;
+  int _touch = 0;
   Offset _start = Offset.zero;
   bool _pending = false;
 
@@ -326,8 +341,10 @@ class _KeyCapState extends State<_KeyCap> {
   Key get key => widget.spec.key;
 
   void _pointerDown(PointerDownEvent e) {
-    if (_pointer != null || (e.buttons & kPrimaryButton) == 0) return;
+    if ((e.buttons & kPrimaryButton) == 0) return;
+    if (_pointer != null && _touch == app._released) return;
     _pointer = e.pointer;
+    _touch = app._released;
     _start = e.position;
     // While magnified, a touch may be the start of a drag: wait and see.
     _pending = app._zoom > 1 && e.kind == PointerDeviceKind.touch;
@@ -344,6 +361,7 @@ class _KeyCapState extends State<_KeyCap> {
   void _pointerEnd(PointerEvent e) {
     if (e.pointer != _pointer) return;
     _pointer = null;
+    if (_touch != app._released) return; // already let go
     if (_pending) {
       _pending = false;
       if (e is! PointerUpEvent) return;

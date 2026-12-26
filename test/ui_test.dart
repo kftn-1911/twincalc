@@ -323,6 +323,49 @@ void main() {
     await t.pump(const Duration(seconds: 1));
   });
 
+  void leave(WidgetTester t) => [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]
+      .forEach(t.binding.handleAppLifecycleStateChanged);
+  void comeBack(WidgetTester t) => [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]
+      .forEach(t.binding.handleAppLifecycleStateChanged);
+
+  testWidgets('keys work after a long time in the background', (t) async {
+    final d = await open(t);
+    await tap(t, '7 +');
+    leave(t);
+    await t.pump(const Duration(hours: 5));
+    comeBack(t);
+    await t.pump();
+    expect(d.on, isTrue);
+    await tap(t, '1 =');
+    expect(d.render().text['result'], '8');
+    await t.pump(const Duration(minutes: 10, seconds: 1));
+    expect(d.on, isFalse, reason: 'idle time counts again after returning');
+  });
+
+  testWidgets('returning to the app switches a calculator that is off on', (t) async {
+    final d = await open(t);
+    await tap(t, 'SHIFT AC');
+    expect(d.on, isFalse);
+    leave(t);
+    comeBack(t);
+    await t.pump();
+    await tap(t, '8');
+    expect(d.render().text['expr'], '8');
+    await t.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('a touch cut off by leaving does not block its key', (t) async {
+    final d = await open(t);
+    await t.startGesture(t.getCenter(cap(Key.d8)), pointer: 71);
+    leave(t);
+    comeBack(t);
+    await t.pump();
+    await t.tapAt(t.getCenter(cap(Key.d8)), pointer: 72);
+    await t.pump(const Duration(milliseconds: 100));
+    expect(d.render().text['expr'], '88');
+    await t.pump(const Duration(seconds: 1));
+  });
+
   testWidgets('screen readers get named buttons and the display text', (t) async {
     final h = t.ensureSemantics();
     final d = await open(t);
