@@ -1,6 +1,7 @@
 // The face: real pointer and keyboard events, layout, and screenshots.
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' hide Key;
@@ -17,13 +18,39 @@ import 'package:twincalc/ui/lcd.dart';
 import 'package:twincalc/ui/shortcuts.dart';
 import 'package:twincalc/ui/store.dart';
 
-/// Text antialiasing differs a little between hosts.
+/// Letter edges are smoothed a little differently on each system, so small
+/// differences in shade are ignored; anything moved, missing or recoloured
+/// changes many pixels strongly.
 class _Tolerant extends LocalFileComparator {
   _Tolerant(super.testFile);
+
+  static Future<(int, int, ByteData)> _pixels(List<int> png) async {
+    final codec = await ui.instantiateImageCodec(Uint8List.fromList(png));
+    final image = (await codec.getNextFrame()).image;
+    return (image.width, image.height, (await image.toByteData())!);
+  }
+
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final r = await GoldenFileComparator.compareLists(imageBytes, await getGoldenBytes(golden));
-    if (r.passed || r.diffPercent < 0.02) return true;
+    final want = await getGoldenBytes(golden);
+    final (w, h, a) = await _pixels(imageBytes);
+    final (w2, h2, b) = await _pixels(want);
+    var strong = 0;
+    if (w == w2 && h == h2) {
+      for (var i = 0; i < w * h * 4; i += 4) {
+        for (var k = 0; k < 3; k++) {
+          if ((a.getUint8(i + k) - b.getUint8(i + k)).abs() > 80) {
+            strong++;
+            break;
+          }
+        }
+      }
+      final share = strong / (w * h);
+      if (share < 0.004) return true;
+      // ignore: avoid_print
+      print('$golden: ${(share * 100).toStringAsFixed(3)}% of pixels differ strongly');
+    }
+    final r = await GoldenFileComparator.compareLists(imageBytes, want);
     throw FlutterError(await generateFailureOutput(r, golden, basedir));
   }
 }
