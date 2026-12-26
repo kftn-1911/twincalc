@@ -1,0 +1,31 @@
+name: twincalc
+description: "Offline natural-display scientific calculator"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - LICENSE
+    - assets/icon/twincalc.png
+    - assets/fonts/NunitoSans-OFL.txt
+    - assets/fonts/CrimsonText-OFL.txt
+  fonts:
+    - family: Legend
+      fonts:
+        - asset: assets/fonts/NunitoSans.ttf
+    - family: MathItalic
+      fonts:
+        - asset: assets/fonts/CrimsonText-SemiBoldItalic.ttf
+          style: italic

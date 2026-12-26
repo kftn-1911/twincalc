@@ -1,0 +1,223 @@
+# section | item | guide page | keys from factory defaults | expectation
+# expectation: r result, e expression, l first menu line, i indicator, E error,
+# c cells, h header, p prompt, t title, s solution, b base, u cursor, off
+Keys: top rows | SHIFT | E-4 | SHIFT | i S
+Keys: top rows | ALPHA | E-4 | ALPHA | i A
+Keys: top rows | REPLAY left | E-9 | 1 2 ← | u bar 1
+Keys: top rows | REPLAY right | E-9 | 1 2 ← ← → | u bar 1
+Keys: top rows | REPLAY up (history) | E-12 | 1 + 1 = 2 + 2 = ↑ | r 2
+Keys: top rows | REPLAY down (history) | E-12 | 1 + 1 = 2 + 2 = ↑ ↓ | r 4
+Keys: top rows | MODE | E-5 | MODE | l 1:COMP  2:CMPLX
+Keys: top rows | SHIFT MODE (SETUP) | E-6 | SHIFT MODE | l 1:MthIO 2:LineIO
+Keys: top rows | ON | E-4 | 1 2 ON | e 
+Keys: top rows | CALC | E-19 | ALPHA (−) + 1 CALC | p A?
+Keys: top rows | SHIFT CALC (SOLVE) | E-20 | ALPHA ) − 2 SHIFT CALC | p Solve for X
+Keys: top rows | ALPHA CALC (=) | E-20 | ALPHA ) ALPHA CALC 2 | e X=2
+Keys: top rows | Integral | E-14 | ∫ 2 ALPHA ) → 0 → 3 = | r 9
+Keys: top rows | SHIFT integral (derivative) | E-14 | SHIFT ∫ ALPHA ) x² → 3 = | r 6
+Keys: top rows | ALPHA integral (:) | E-11 | 1 ALPHA ∫ 2 = | i Disp
+Keys: top rows | Reciprocal | E-16 | 4 x⁻¹ = | r [1/4]
+Keys: top rows | SHIFT reciprocal (factorial) | E-17 | 5 SHIFT x⁻¹ = | r 120
+Keys: top rows | Log with base | E-14 | logb 3 → 8 1 = | r 4
+Keys: top rows | SHIFT log with base (sum) | E-14 | SHIFT logb ALPHA ) → 1 → 1 0 = | r 55
+Keys: powers row | Fraction | E-10 | frac 3 ↓ 4 = | r [3/4]
+Keys: powers row | SHIFT fraction (mixed) | E-10 | SHIFT frac 1 → 3 ↓ 4 = | r [7/4]
+Keys: powers row | Square root | E-16 | √ 8 = | r 2√[2]
+Keys: powers row | SHIFT square root (cube root) | E-16 | SHIFT √ 1 2 5 = | r 5
+Keys: powers row | Square | E-16 | 1 2 x² = | r 144
+Keys: powers row | SHIFT square (cube) | E-16 | 4 SHIFT x² = | r 64
+Keys: powers row | Power | E-16 | 2 x^ 1 0 = | r 1024
+Keys: powers row | SHIFT power (indexed root) | E-16 | SHIFT x^ 4 → 8 1 = | r 3
+Keys: powers row | log | E-16 | log 1 0 0 ) = | r 2
+Keys: powers row | SHIFT log (10 to a power) | E-16 | SHIFT log 4 = | r 10000
+Keys: powers row | ln | E-16 | ln ALPHA ×10ˣ ) = | r 1
+Keys: powers row | SHIFT ln (e to a power) | E-16 | SHIFT ln 0 = | r 1
+Keys: angles row | Negative (−) | E-8 | (−) 5 = | r -5
+Keys: angles row | SHIFT negative (polar angle) | E-18 | MODE 2 2 SHIFT (−) 9 0 = | r 2i
+Keys: angles row | ALPHA negative (A) | E-13 | ALPHA (−) | e A
+Keys: angles row | Degrees minutes seconds | E-11 | 1 dms 3 0 dms 0 dms × 2 = | r 3°0'0"
+Keys: angles row | SHIFT dms (left arrow) | E-11 | 2 . 5 = SHIFT dms | r 2°30'0"
+Keys: angles row | ALPHA dms (B) | E-13 | ALPHA dms | e B
+Keys: angles row | hyp | E-13 | hyp | l 1:sinh  2:cosh
+Keys: angles row | SHIFT hyp (Abs) | E-14 | SHIFT hyp (−) 3 = | r 3
+Keys: angles row | ALPHA hyp (C) | E-13 | ALPHA hyp | e C
+Keys: angles row | sin | E-16 | sin 9 0 ) = | r 1
+Keys: angles row | SHIFT sin | E-16 | SHIFT sin 1 ) = | r 90
+Keys: angles row | ALPHA sin (D) | E-13 | ALPHA sin | e D
+Keys: angles row | cos | E-16 | cos 6 0 ) = | r [1/2]
+Keys: angles row | SHIFT cos | E-16 | SHIFT cos 0 ) = | r 90
+Keys: angles row | ALPHA cos (E) | E-13 | ALPHA cos | e E
+Keys: angles row | tan | E-16 | tan 4 5 ) = | r 1
+Keys: angles row | SHIFT tan | E-16 | SHIFT tan 1 ) = | r 45
+Keys: angles row | ALPHA tan (F) | E-13 | ALPHA tan | e F
+Keys: memory row | RCL | E-13 | RCL | i RCL
+Keys: memory row | SHIFT RCL (STO) | E-13 | SHIFT RCL | i STO
+Keys: memory row | ENG | E-11 | 5 6 7 8 9 = ENG | r 56.789×10^[3]
+Keys: memory row | SHIFT ENG | E-12 | 5 6 7 = SHIFT ENG | r 0.567×10^[3]
+Keys: memory row | ENG in CMPLX (i) | E-18 | MODE 2 ENG x² = | r -1
+Keys: memory row | ( and ) | E-8 | ( 1 + 2 ) × 3 = | r 9
+Keys: memory row | SHIFT ( (percent) | E-11 | 2 0 0 × 5 SHIFT ( = | r 10
+Keys: memory row | SHIFT ) (comma) | E-14 | 1 SHIFT ) | e 1,
+Keys: memory row | ALPHA ) (X) | E-13 | ALPHA ) | e X
+Keys: memory row | S-D | E-10 | 1 ÷ 4 = S⇔D | r 0.25
+Keys: memory row | SHIFT S-D (mixed/improper) | E-10 | 5 ÷ 4 = SHIFT S⇔D | r [1 1/4]
+Keys: memory row | ALPHA S-D (Y) | E-13 | ALPHA S⇔D | e Y
+Keys: memory row | M+ | E-13 | 8 M+ RCL M+ | r 8
+Keys: memory row | SHIFT M+ (M−) | E-13 | 8 SHIFT M+ RCL M+ | r -8
+Keys: memory row | ALPHA M+ (M) | E-13 | ALPHA M+ | e M
+Keys: lower rows | Digits and decimal point | E-7 | 1 2 3 4 5 6 7 8 9 . 5 = | r 123456789.5
+Keys: lower rows | SHIFT 7 (CONST) | E-35 | SHIFT 7 | l CONSTANT
+Keys: lower rows | SHIFT 8 (CONV) | E-37 | SHIFT 8 | l CONVERSION
+Keys: lower rows | SHIFT 9 (CLR) | E-4 | SHIFT 9 | l Clear?
+Keys: lower rows | DEL | E-9 | 1 2 3 DEL | e 12
+Keys: lower rows | SHIFT DEL (INS) | E-9 | SHIFT MODE 2 1 2 ← SHIFT DEL 5 | e 15
+Keys: lower rows | AC | E-4 | 1 2 AC | e 
+Keys: lower rows | SHIFT AC (OFF) | E-4 | SHIFT AC | off
+Keys: lower rows | SHIFT 4 (MATRIX) | E-30 | MODE 6 AC SHIFT 4 | l 1:Dim   2:Data
+Keys: lower rows | SHIFT 5 (VECTOR) | E-34 | MODE 8 AC SHIFT 5 | l 1:Dim   2:Data
+Keys: lower rows | Multiply | E-8 | 6 × 7 = | r 42
+Keys: lower rows | SHIFT × (nPr) | E-18 | 5 SHIFT × 2 = | r 20
+Keys: lower rows | Divide | E-8 | 4 2 ÷ 7 = | r 6
+Keys: lower rows | SHIFT ÷ (nCr) | E-18 | 5 SHIFT ÷ 2 = | r 10
+Keys: lower rows | SHIFT 1 (STAT) | E-23 | MODE 3 1 AC SHIFT 1 | l 1:Type  2:Data
+Keys: lower rows | SHIFT 2 (CMPLX) | E-19 | MODE 2 SHIFT 2 | l 1:arg   2:Conjg
+Keys: lower rows | SHIFT 3 (BASE) | E-27 | MODE 4 SHIFT 3 | l 1:and   2:or
+Keys: lower rows | Plus and minus | E-8 | 9 + 4 − 5 = | r 8
+Keys: lower rows | SHIFT + (Pol) | E-17 | SHIFT + 3 SHIFT ) 4 ) SHIFT = RCL ) | r 5
+Keys: lower rows | SHIFT − (Rec) | E-17 | SHIFT − 2 SHIFT ) 6 0 ) = RCL ) | r 1
+Keys: lower rows | SHIFT 0 (Rnd) | E-18 | SHIFT MODE 6 2 SHIFT 0 2 ÷ 3 ) × 3 = | r [201/100]
+Keys: lower rows | SHIFT . (Ran#) | E-17 | SHIFT . | e Ran#
+Keys: lower rows | ALPHA . (RanInt) | E-17 | ALPHA . | e RanInt#(
+Keys: lower rows | Times ten to the power | E-8 | 1 . 5 ×10ˣ 3 = | r 1500
+Keys: lower rows | SHIFT ×10ˣ (pi) | E-13 | SHIFT ×10ˣ = | r π
+Keys: lower rows | ALPHA ×10ˣ (e) | E-13 | ALPHA ×10ˣ | e e
+Keys: lower rows | Ans | E-12 | 5 = Ans × 2 = | r 10
+Keys: lower rows | SHIFT Ans (DRG) | E-16 | SHIFT Ans | l 1:°     2:ʳ
+Keys: lower rows | = | E-10 | 7 = | r 7
+Keys: lower rows | SHIFT = (decimal result) | E-10 | 1 ÷ 8 SHIFT = | r 0.125
+MODE | 1 COMP | E-5 | MODE 3 1 MODE 1 | i Math
+MODE | 2 CMPLX | E-18 | MODE 2 | i CMPLX
+MODE | 3 STAT | E-22 | MODE 3 | l 1:1-VAR 2:A+BX
+MODE | 4 BASE-N | E-26 | MODE 4 | b Dec
+MODE | 5 EQN | E-28 | MODE 5 | l 1:anX+bnY=cn
+MODE | 6 MATRIX | E-30 | MODE 6 | l Matrix?
+MODE | 7 TABLE | E-32 | MODE 7 | e f(X)=
+MODE | 8 VECTOR | E-33 | MODE 8 | l Vector?
+SETUP | 1 MthIO, MathO | E-6 | SHIFT MODE 1 1 1 ÷ 2 = | r [1/2]
+SETUP | 1 MthIO, LineO | E-6 | SHIFT MODE 1 2 √ 2 = | r 1.414213562
+SETUP | 2 LineIO | E-6 | SHIFT MODE 2 1 frac 2 + 1 = | r 3⌟2
+SETUP | 3 Deg | E-6 | SHIFT MODE 4 SHIFT MODE 3 | i D
+SETUP | 4 Rad | E-6 | SHIFT MODE 4 | i R
+SETUP | 5 Gra | E-6 | SHIFT MODE 5 | i G
+SETUP | 6 Fix | E-6 | SHIFT MODE 6 4 1 ÷ 3 SHIFT = | r 0.3333
+SETUP | 7 Sci | E-6 | SHIFT MODE 7 3 1 2 3 4 SHIFT = | r 1.23×10^[3]
+SETUP | 7 Sci 0 (ten digits) | E-6 | SHIFT MODE 7 0 1 ÷ 3 SHIFT = | r 3.333333333×10^[-1]
+SETUP | 8 Norm 1 | E-6 | SHIFT MODE 8 1 1 ÷ 2 0 0 SHIFT = | r 5×10^[-3]
+SETUP | 8 Norm 2 | E-6 | SHIFT MODE 8 2 1 ÷ 2 0 0 SHIFT = | r 0.005
+SETUP | Page 2: 1 ab/c | E-7 | SHIFT MODE ↓ 1 7 ÷ 2 = | r [3 1/2]
+SETUP | Page 2: 2 d/c | E-7 | SHIFT MODE ↓ 2 7 ÷ 2 = | r [7/2]
+SETUP | Page 2: 3 CMPLX a+bi | E-7 | SHIFT MODE ↓ 3 1 MODE 2 1 + ENG = | r 1+i
+SETUP | Page 2: 3 CMPLX polar | E-7 | SHIFT MODE ↓ 3 2 MODE 2 1 + ENG = | r √[2]∠45
+SETUP | Page 2: 4 STAT, frequency on | E-7 | SHIFT MODE ↓ 4 1 MODE 3 2 | h X Y FREQ
+SETUP | Page 2: 4 STAT, frequency off | E-7 | SHIFT MODE ↓ 4 2 MODE 3 2 | h X Y
+SETUP | Page 2: 5 Disp comma | E-7 | SHIFT MODE ↓ 5 2 1 ÷ 4 SHIFT = | r 0,25
+SETUP | Page 2: 6 contrast | E-7 | SHIFT MODE ↓ 6 | l CONTRAST
+Editing | Leave a template with the right arrow | E-8 | √ 4 → + 1 = | r 3
+Editing | Up and down inside a fraction | E-8 | frac 1 ↓ 2 ↑ 3 | e [13/2]
+Editing | Insert mode is the default | E-9 | 1 3 ← 2 | e 123
+Editing | Wrap an expression in a template | E-9 | 1 6 ← ← SHIFT DEL √ = | r 4
+Editing | Correct after execution | E-12 | 1 2 + 3 = ← DEL 5 = | r 17
+Editing | Error jump | E-40 | 1 ÷ 0 = → | u bar 3
+Editing | Closing parenthesis before = may be omitted | E-7 | 2 × ( 3 + 4 = | r 14
+Editing | Implied multiplication | E-7 | 2 ( 3 + 4 ) = | r 14
+COMP | Multi-statement | E-11 | 1 + 1 ALPHA ∫ 2 + 2 = = | r 4
+COMP | Continue a result with an operator | E-12 | 6 = × 2 = | r 12
+COMP | Repeated = | E-12 | 2 = Ans × 2 = = = | r 16
+COMP | Store in every variable (F) | E-13 | 9 SHIFT RCL tan AC RCL tan | r 9
+COMP | Inverse hyperbolic functions | E-16 | hyp 4 1 ) = | r 0.881373587
+COMP | Decimal to sexagesimal | E-11 | 2 . 2 5 5 = dms | r 2°15'18"
+COMP | SOLVE result | E-20 | ALPHA ) x² − 9 SHIFT CALC 1 = | s X=3
+COMP | Integral tolerance argument (LineIO) | E-14 | SHIFT MODE 2 ∫ ALPHA ) SHIFT ) 0 SHIFT ) 2 SHIFT ) 1 ×10ˣ (−) 5 ) = | r 2
+CMPLX | arg | E-19 | MODE 2 SHIFT 2 1 ENG ) = | r 90
+CMPLX | Conjg | E-19 | MODE 2 SHIFT 2 2 1 + 2 ENG ) = | r 1-2i
+CMPLX | Polar output command | E-19 | MODE 2 3 ENG SHIFT 2 3 = | r 3∠90
+CMPLX | Rectangular output command | E-19 | MODE 2 4 SHIFT (−) 6 0 SHIFT 2 4 = | r 2+2√[3]i
+CMPLX | Abs | E-19 | MODE 2 SHIFT hyp 3 + 4 ENG = | r 5
+CMPLX | Division | E-18 | MODE 2 ( 1 + 2 ENG ) ÷ ENG = | r 2-i
+CMPLX | Store and recall a complex value | E-18 | MODE 2 1 + 2 ENG SHIFT RCL (−) AC ALPHA (−) × 2 = | r 2+4i
+STAT | 1 1-VAR | E-22 | MODE 3 1 | h X
+STAT | 2 A+BX: A | E-24 | MODE 3 2 1 = 2 = ↓ → 5 = 7 = AC SHIFT 1 5 1 = | r 3
+STAT | 2 A+BX: B | E-24 | MODE 3 2 1 = 2 = ↓ → 5 = 7 = AC SHIFT 1 5 2 = | r 2
+STAT | 2 A+BX: r | E-24 | MODE 3 2 1 = 2 = ↓ → 5 = 7 = AC SHIFT 1 5 3 = | r 1
+STAT | 2 A+BX: estimate x | E-24 | MODE 3 2 1 = 2 = ↓ → 5 = 7 = AC 1 3 SHIFT 1 5 4 = | r 5
+STAT | 2 A+BX: estimate y | E-24 | MODE 3 2 1 = 2 = ↓ → 5 = 7 = AC 5 SHIFT 1 5 5 = | r 13
+STAT | 3 quadratic: C | E-24 | MODE 3 3 1 = 2 = 3 = ↓ → 1 = 4 = 9 = AC SHIFT 1 5 3 = | r 1
+STAT | 3 quadratic: both x estimates | E-24 | MODE 3 3 1 = 2 = 3 = ↓ → 1 = 4 = 9 = AC 1 6 SHIFT 1 5 4 = | r 4
+STAT | 4 logarithmic | E-24 | MODE 3 4 | h X Y
+STAT | 5 e exponential | E-24 | MODE 3 5 | h X Y
+STAT | 6 ab exponential | E-24 | MODE 3 6 1 = 2 = ↓ → 6 = 1 2 = AC SHIFT 1 5 2 = | r 2
+STAT | 7 power | E-24 | MODE 3 7 1 = 2 = ↓ → 3 = 1 2 = AC SHIFT 1 5 2 = | r 2
+STAT | 8 inverse | E-24 | MODE 3 8 1 = 2 = ↓ → 5 = 3 = AC SHIFT 1 5 2 = | r 4
+STAT | SHIFT 1 in the editor | E-23 | MODE 3 1 SHIFT 1 | l 1:Type  2:Data
+STAT | Edit: insert row | E-23 | MODE 3 1 5 = ↑ SHIFT 1 3 1 | c 0\n5
+STAT | Edit: delete everything | E-23 | MODE 3 1 5 = SHIFT 1 3 2 | c 
+STAT | DEL removes a row | E-23 | MODE 3 1 5 = 6 = ↑ DEL AC SHIFT 1 4 1 = | r 1
+STAT | Sum of squares | E-23 | MODE 3 1 3 = 4 = AC SHIFT 1 3 1 = | r 25
+STAT | Sum | E-23 | MODE 3 1 3 = 4 = AC SHIFT 1 3 2 = | r 7
+STAT | Count | E-23 | MODE 3 1 3 = 4 = AC SHIFT 1 4 1 = | r 2
+STAT | Population deviation | E-23 | MODE 3 1 3 = 5 = AC SHIFT 1 4 3 = | r 1
+STAT | Sample deviation | E-23 | MODE 3 1 3 = 5 = AC SHIFT 1 4 4 = | r 1.414213562
+STAT | Minimum | E-24 | MODE 3 1 3 = 5 = AC SHIFT 1 6 1 = | r 3
+STAT | Maximum | E-24 | MODE 3 1 3 = 5 = AC SHIFT 1 6 2 = | r 5
+STAT | P( | E-25 | MODE 3 1 1 = AC SHIFT 1 5 1 0 ) = | r 0.5
+STAT | Q( | E-25 | MODE 3 1 1 = AC SHIFT 1 5 2 0 ) = | r 0
+STAT | R( | E-25 | MODE 3 1 1 = AC SHIFT 1 5 3 0 ) = | r 0.5
+STAT | Normalised t | E-25 | MODE 3 1 1 = 3 = AC 3 SHIFT 1 5 4 = | r 1
+BASE-N | DEC | E-26 | MODE 4 HEX tan = DEC | r 15
+BASE-N | HEX | E-26 | MODE 4 HEX | b Hex
+BASE-N | BIN | E-26 | MODE 4 BIN | b Bin
+BASE-N | OCT | E-26 | MODE 4 OCT | b Oct
+BASE-N | Hex digits A to F | E-26 | MODE 4 HEX (−) dms hyp sin cos tan = | r 00ABCDEF
+BASE-N | Division truncates | E-26 | MODE 4 7 ÷ 2 = | r 3
+BASE-N | Out of range in binary | E-26 | MODE 4 BIN 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 + 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 = | E Math ERROR
+BASE-N | and | E-27 | MODE 4 1 2 SHIFT 3 1 1 0 = | r 8
+BASE-N | or | E-27 | MODE 4 1 2 SHIFT 3 2 1 0 = | r 14
+BASE-N | xor | E-27 | MODE 4 1 2 SHIFT 3 3 1 0 = | r 6
+BASE-N | xnor | E-27 | MODE 4 1 2 SHIFT 3 4 1 0 = | r -7
+BASE-N | Not | E-27 | MODE 4 SHIFT 3 5 0 ) = | r -1
+BASE-N | Neg | E-27 | MODE 4 SHIFT 3 6 5 ) = | r -5
+BASE-N | Prefixes d h b o | E-27 | MODE 4 SHIFT 3 ↓ 2 tan = | r 15
+EQN | 1 two unknowns | E-28 | MODE 5 1 1 = 1 = 3 = 1 = (−) 1 = 1 = = | r 2
+EQN | 2 three unknowns | E-28 | MODE 5 2 1 = 0 = 0 = 4 = 0 = 1 = 0 = 5 = 0 = 0 = 1 = 6 = = ↓ ↓ | r 6
+EQN | 3 quadratic | E-28 | MODE 5 3 1 = (−) 3 = 2 = = | r 2
+EQN | 3 quadratic with surds | E-28 | MODE 5 3 1 = (−) 2 = (−) 1 = = | r 1+√[2]
+EQN | 4 cubic with complex roots | E-28 | MODE 5 4 1 = 0 = 0 = (−) 8 = = | r 2
+EQN | Leading zero coefficient | E-39 | MODE 5 3 0 = 1 = 1 = = | E Math ERROR
+EQN | Edit one coefficient | E-28 | MODE 5 3 1 = 2 = 3 = ← 7 = | c 1 7 3
+EQN | AC clears the coefficients | E-28 | MODE 5 3 1 = 2 = 3 = AC | c 0 0 0
+MATRIX | Dim | E-30 | MODE 6 AC SHIFT 4 1 2 5 | t B
+MATRIX | Data | E-30 | MODE 6 1 5 7 = AC SHIFT 4 2 1 | c 7 0\n0 0
+MATRIX | MatAns | E-30 | MODE 6 1 5 7 = AC 2 × SHIFT 4 3 = AC SHIFT 4 6 + SHIFT 4 6 = | c 28 0\n0 0
+MATRIX | det | E-31 | MODE 6 1 5 2 = 0 = 0 = 3 = AC SHIFT 4 7 SHIFT 4 3 ) = | r 6
+MATRIX | Trn | E-31 | MODE 6 1 5 1 = 2 = 3 = 4 = AC SHIFT 4 8 SHIFT 4 3 ) = | c 1 3\n2 4
+MATRIX | Inverse | E-31 | MODE 6 1 5 2 = 0 = 0 = 4 = AC SHIFT 4 3 x⁻¹ = | c 0.5 0\n0 0.25
+MATRIX | Undefined matrix | E-39 | MODE 6 AC SHIFT 4 3 = | E Dimension ERROR
+TABLE | Defaults for start, end and step | E-32 | MODE 7 ALPHA ) = = = = | c 1 1\n2 2\n3 3
+TABLE | Undefined point | E-33 | MODE 7 1 ÷ ALPHA ) = 0 = 1 = 1 = | c 0 ERROR\n1 1
+TABLE | 30 rows are allowed | E-32 | MODE 7 ALPHA ) = 1 = 3 0 = 1 = | c 1 1\n2 2\n3 3
+TABLE | 31 rows are not | E-39 | MODE 7 ALPHA ) = 1 = 3 1 = 1 = | E Insufficient MEM
+VECTOR | Dim | E-34 | MODE 8 AC SHIFT 5 1 2 1 | t B
+VECTOR | Data | E-34 | MODE 8 1 2 7 = AC SHIFT 5 2 1 | c 7 0
+VECTOR | VctAns | E-34 | MODE 8 1 2 7 = AC 2 × SHIFT 5 3 = AC SHIFT 5 6 + SHIFT 5 6 = | c 28 0
+VECTOR | Dot product | E-35 | MODE 8 1 2 1 = 2 = AC SHIFT 5 3 SHIFT 5 7 SHIFT 5 3 = | r 5
+VECTOR | Copy with STO | E-34 | MODE 8 1 2 1 = 2 = SHIFT RCL dms | t B
+VECTOR | Different dimensions | E-39 | MODE 8 1 1 SHIFT 5 1 2 2 AC SHIFT 5 3 + SHIFT 5 4 = | E Dimension ERROR
+Reset | 1 Setup | E-4 | SHIFT MODE 4 SHIFT 9 1 = AC | i D
+Reset | 2 Memory | E-4 | 5 SHIFT RCL (−) SHIFT 9 2 = AC RCL (−) | r 0
+Reset | 3 All | E-4 | 5 SHIFT RCL (−) SHIFT 9 3 = AC RCL (−) | r 0
+Reset | Cancel | E-4 | 5 SHIFT RCL (−) SHIFT 9 3 AC AC RCL (−) | r 5
+Errors | Math ERROR | E-39 | 1 ÷ 0 = | E Math ERROR
+Errors | Syntax ERROR | E-39 | 2 + = | E Syntax ERROR
+Errors | Argument ERROR | E-39 | ALPHA . 1 . 5 SHIFT ) 3 ) = | E Argument ERROR
+Errors | Variable ERROR | E-39 | 5 SHIFT CALC | E Variable ERROR
+Errors | Can't Solve | E-39 | ALPHA ) x² + 4 SHIFT CALC 1 = | E Can't Solve
