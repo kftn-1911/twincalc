@@ -13,6 +13,7 @@ no Casio software. Casio and fx-991ES PLUS are named only to describe compatibil
 
 Press the keys as on the calculator. The LCD is the whole interface. The keys and display fill
 the window or screen; in a wide window the number keys move beside the display.
+On Android each key press gives a short vibration if touch feedback is on in the phone's settings.
 
 Functions printed above a key: orange needs SHIFT, teal needs ALPHA, violet works in BASE-N
 (and *i* in CMPLX). On the original, these are yellow, red and blue or purple.

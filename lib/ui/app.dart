@@ -3,6 +3,7 @@ library;
 
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' hide Key;
@@ -132,9 +133,11 @@ class CalculatorAppState extends State<CalculatorApp> with WidgetsBindingObserve
     device.press(k);
   }
 
-  void _down(Key k) {
+  void _down(Key k, {bool touch = false}) {
     setState(() => _held[k] = (_held[k] ?? 0) + 1);
     if (_held[k]! > 1) return; // already held by another finger or key
+    // The same short tick as the phone's own keyboard; needs no permission.
+    if (touch && defaultTargetPlatform == TargetPlatform.android) HapticFeedback.mediumImpact();
     _repeat?.cancel();
     press(k);
     if (_repeating.contains(k)) {
@@ -335,7 +338,7 @@ class _KeyCapState extends State<_KeyCap> {
   int? _pointer;
   int _touch = 0;
   Offset _start = Offset.zero;
-  bool _pending = false;
+  bool _pending = false, _finger = false;
 
   CalculatorAppState get app => widget.app;
   Key get key => widget.spec.key;
@@ -347,8 +350,9 @@ class _KeyCapState extends State<_KeyCap> {
     _touch = app._released;
     _start = e.position;
     // While magnified, a touch may be the start of a drag: wait and see.
-    _pending = app._zoom > 1 && e.kind == PointerDeviceKind.touch;
-    if (!_pending) app._down(key);
+    _finger = e.kind == PointerDeviceKind.touch;
+    _pending = app._zoom > 1 && _finger;
+    if (!_pending) app._down(key, touch: _finger);
   }
 
   void _pointerMove(PointerMoveEvent e) {
@@ -365,7 +369,7 @@ class _KeyCapState extends State<_KeyCap> {
     if (_pending) {
       _pending = false;
       if (e is! PointerUpEvent) return;
-      app._down(key);
+      app._down(key, touch: _finger);
     }
     app._up(key);
   }

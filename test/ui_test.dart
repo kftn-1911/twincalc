@@ -366,6 +366,28 @@ void main() {
     await t.pump(const Duration(seconds: 1));
   });
 
+  testWidgets('each touched key vibrates once on a phone', (t) async {
+    final ticks = <Object?>[];
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async {
+      if (c.method == 'HapticFeedback.vibrate') ticks.add(c.arguments);
+      return null;
+    });
+    await open(t);
+    Future<void> hit(PointerDeviceKind kind) async {
+      await t.tapAt(t.getCenter(cap(Key.d8)), kind: kind);
+      await t.pump(const Duration(milliseconds: 100));
+    }
+
+    await hit(PointerDeviceKind.touch);
+    expect(ticks, hasLength(1));
+    await hit(PointerDeviceKind.touch);
+    expect(ticks, hasLength(2));
+    await hit(PointerDeviceKind.mouse);
+    expect(ticks, hasLength(2));
+    await t.pump(const Duration(seconds: 1));
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   testWidgets('screen readers get named buttons and the display text', (t) async {
     final h = t.ensureSemantics();
     final d = await open(t);
